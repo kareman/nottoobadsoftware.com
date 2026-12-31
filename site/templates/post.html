@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "parts.html" import about %}
+{% block main %}
+<article>
+<h1>{{ page.title_html }}</h1>
+{{ about(page) }}
+{{ page.html }}
+</article>
+{% if page.comments %}
+<section id="comments">
+<h2>{{ page.comments.title or "Comments" }}</h2>
+{{ page.comments.html }}
+</section>
+{% endif %}
+{% endblock %}

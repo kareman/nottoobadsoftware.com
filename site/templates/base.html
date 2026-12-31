@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ page.language }}">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}{{ page.title }} - {{ site.title }}{% endblock %}</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src * data:; media-src *; style-src 'self' 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if page.description %}
+<meta name="description" content="{{ page.description }}">
+{% endif %}
+{% if page.url %}
+<link rel="canonical" href="{{ page.url }}">
+{% endif %}
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ site.feed }}">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header>
+<a href="/"><b>{{ site.title }}</b></a>
+{% for other in site.pages %}
+<a href="{{ other.path }}">{{ other.title }}</a>
+{% endfor %}
+</header>
+<main>
+{% block main %}
+{% endblock %}
+</main>
+<footer>
+© {{ site.author }}
+<a href="mailto:web@nottoobadsoftware.com">E-mail</a>
+<a href="https://twitter.com/nottoobadsw">Twitter</a>
+<a href="https://github.com/kareman">GitHub</a>
+<a href="{{ site.feed }}">Feed</a>
+</footer>
+</body>
+</html>

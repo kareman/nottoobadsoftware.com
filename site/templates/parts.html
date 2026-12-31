@@ -1,0 +1,9 @@
+{# When a post was published, and its categories. #}
+{% macro about(post) %}
+<p class="about">
+<time datetime="{{ post.published }}">{{ post.published | date("%-d %B %Y") }}</time>
+{% for category in post.categories %}
+<a href="{{ category.path }}">{{ category.title }}</a>
+{% endfor %}
+</p>
+{% endmacro %}
