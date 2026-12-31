@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "parts.html" import about %}
+{% block main %}
+<h1>{{ page.title_html }}</h1>
+<nav aria-label="Categories">
+{% for category in section.categories %}
+<a href="{{ category.path }}">{{ category.title }}</a>
+{% endfor %}
+</nav>
+{{ page.html }}
+{% for post in posts %}
+<article class="excerpt">
+<h2><a href="{{ post.path }}">{{ post.title }}</a></h2>
+{{ about(post) }}
+{{ post.excerpt }}
+{% if post.goes_on %}
+<p><a href="{{ post.path }}" aria-label="Read more of {{ post.title }}">Read more</a></p>
+{% endif %}
+</article>
+{% endfor %}
+{% endblock %}

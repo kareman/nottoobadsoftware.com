@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ page.title_html }}</h1>
+{% if page.contents %}
+<nav aria-label="Contents">
+{{ page.contents }}
+</nav>
+{% endif %}
+{{ page.html }}
+{% endblock %}

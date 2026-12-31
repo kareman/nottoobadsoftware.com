@@ -1,0 +1,29 @@
+/* Very plain: the colours and the headings are the browser's own, light or dark. */
+:root {
+	color-scheme: light dark;
+	--line: rgb(128 128 128 / 0.5);
+	--shade: rgb(128 128 128 / 0.15);
+	font: 100%/1.5 system-ui, sans-serif;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+body { max-width: 42rem; margin: 0 auto; padding: 1rem; overflow-wrap: break-word; }
+header, footer { padding: 0.5rem 0; }
+header a, footer a, nav > a, .about a { margin-right: 0.75em; }
+footer { margin-top: 3rem; border-top: 1px solid var(--line); }
+h1, h2, h3, h4 { line-height: 1.25; }
+.excerpt { margin-top: 2rem; border-top: 1px solid var(--line); }
+/* The headings in a post are below its title, also where that is an `h2` too. */
+.excerpt :is(h2, h3, h4):not(:first-child) { font-size: 1.1em; }
+
+img, video { max-width: 100%; height: auto; }
+figure { margin: 1em 0; }
+code, pre { font-size: 0.9em; }
+pre { padding: 0.75em; overflow-x: auto; background: var(--shade); line-height: 1.4; }
+pre code { font-size: inherit; }
+.code-comment { font-style: italic; }
+.code-keyword:not(.code-operator), .code-storage { font-weight: bold; }
+table { border-collapse: collapse; }
+th, td { padding: 0.25em 0.5em; border: 1px solid var(--line); }
+blockquote, aside, .comment { margin: 1em 0; padding-left: 1em; border-left: 3px solid var(--line); }
+.answers::before { content: "answers "; }
